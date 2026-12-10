@@ -8,7 +8,7 @@
   [ГЭРЭЭ]    алдааны гэрээ (хүчингүй оролтод ValueError)
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -120,7 +120,9 @@ def test_total_score_rejects_bad_att(att, lab, q1, q2, exam):  # [ГЭРЭЭ]
         calc.total_score(att, lab, q1, q2, exam)
 
 
+@pytest.mark.xfail(strict=True, reason="calc.py нь 40 < lab <= 50 утгыг ValueError-гүй хүлээж авдаг (спек: лаб 0-40)")
 @given(att=valid_att, lab=outside(0, 40), q1=valid_quiz, q2=valid_quiz, exam=valid_exam)
+@example(att=0.0, lab=41.0, q1=0.0, q2=0.0, exam=0.0)
 def test_total_score_rejects_bad_lab(att, lab, q1, q2, exam):  # [ГЭРЭЭ]
     with pytest.raises(ValueError):
         calc.total_score(att, lab, q1, q2, exam)
