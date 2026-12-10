@@ -1,0 +1,81 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/undrakherdenetsogt/Documents/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 89 items
+
+tests_ai2/test_calc.py ................................................. [ 55%]
+.....xx.................F.............FF                                 [100%]
+
+=================================== FAILURES ===================================
+________ test_extra_total_score_float_boundaries_raise[5-40.01-5-5-15] _________
+
+att = 5, lab = 40.01, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        [
+            (10.01, 20, 5, 5, 15),
+            (-0.01, 20, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, -0.01, 5, 5, 15),
+            (5, 20, 10.01, 5, 15),
+            (5, 20, -0.01, 5, 15),
+            (5, 20, 5, 10.01, 15),
+            (5, 20, 5, -0.01, 15),
+            (5, 20, 5, 5, 30.01),
+            (5, 20, 5, 5, -0.01),
+        ],
+    )
+    def test_extra_total_score_float_boundaries_raise(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:166: Failed
+_______________ test_extra_gpa_all_grade_boundaries[scores0-2.5] _______________
+
+scores = [90, 89.99, 80, 79.99, 70, 69.99, ...], expected = 2.5
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([90, 89.99, 80, 79.99, 70, 69.99, 60, 59.99, 0, 100], 2.5),
+            ([89.99, 80.0, 79.99, 70.0, 69.99, 60.0, 59.99, 0.0], 2.0),
+        ],
+    )
+    def test_extra_gpa_all_grade_boundaries(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.0 == 2.5 ± 2.5e-06
+E         
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 2.5 ± 2.5e-06
+
+tests_ai2/test_calc.py:195: AssertionError
+_______________ test_extra_gpa_all_grade_boundaries[scores1-2.0] _______________
+
+scores = [89.99, 80.0, 79.99, 70.0, 69.99, 60.0, ...], expected = 2.0
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([90, 89.99, 80, 79.99, 70, 69.99, 60, 59.99, 0, 100], 2.5),
+            ([89.99, 80.0, 79.99, 70.0, 69.99, 60.0, 59.99, 0.0], 2.0),
+        ],
+    )
+    def test_extra_gpa_all_grade_boundaries(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 1.5 == 2.0 ± 2.0e-06
+E         
+E         comparison failed
+E         Obtained: 1.5
+E         Expected: 2.0 ± 2.0e-06
+
+tests_ai2/test_calc.py:195: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_extra_total_score_float_boundaries_raise[5-40.01-5-5-15]
+FAILED tests_ai2/test_calc.py::test_extra_gpa_all_grade_boundaries[scores0-2.5]
+FAILED tests_ai2/test_calc.py::test_extra_gpa_all_grade_boundaries[scores1-2.0]
+=================== 3 failed, 84 passed, 2 xfailed in 0.16s ====================

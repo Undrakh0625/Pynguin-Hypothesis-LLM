@@ -1,0 +1,117 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/undrakherdenetsogt/Documents/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 62 items
+
+tests_ai2/test_calc.py ..................F..F........................... [ 79%]
+.....FF......                                                            [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_gpa_valid[scores2-2.4] __________________________
+
+scores = [90, 80, 70, 60, 0], expected = 2.4
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([100], 4.0),
+            ([0], 0.0),
+            ([90, 80, 70, 60, 0], 2.4),
+            ([95, 85], 3.5),
+            ([89.99, 59.99], 1.5),
+            ([79.99, 69.99], 2.5),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.0 == 2.4 ± 2.4e-06
+E         
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 2.4 ± 2.4e-06
+
+tests_ai2/test_calc.py:43: AssertionError
+_________________________ test_gpa_valid[scores5-2.5] __________________________
+
+scores = [79.99, 69.99], expected = 2.5
+
+    @pytest.mark.parametrize(
+        ("scores", "expected"),
+        [
+            ([100], 4.0),
+            ([0], 0.0),
+            ([90, 80, 70, 60, 0], 2.4),
+            ([95, 85], 3.5),
+            ([89.99, 59.99], 1.5),
+            ([79.99, 69.99], 2.5),
+        ],
+    )
+    def test_gpa_valid(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 1.5 == 2.5 ± 2.5e-06
+E         
+E         comparison failed
+E         Obtained: 1.5
+E         Expected: 2.5 ± 2.5e-06
+
+tests_ai2/test_calc.py:43: AssertionError
+______________ test_total_score_out_of_range_raises[5-41-5-5-15] _______________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:124: Failed
+______________ test_total_score_out_of_range_raises[5-50-5-5-15] _______________
+
+att = 5, lab = 50, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 50, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:124: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores2-2.4] - assert 2.0 == 2....
+FAILED tests_ai2/test_calc.py::test_gpa_valid[scores5-2.5] - assert 1.5 == 2....
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[5-41-5-5-15]
+FAILED tests_ai2/test_calc.py::test_total_score_out_of_range_raises[5-50-5-5-15]
+========================= 4 failed, 58 passed in 0.14s =========================
