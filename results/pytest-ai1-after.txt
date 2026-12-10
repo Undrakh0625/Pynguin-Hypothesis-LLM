@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: /Users/undrakherdenetsogt/Documents/lab13-autogen
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10, cov-7.1.0, hypothesis-6.170.36
+collected 55 items
+
+tests_ai1/test_calc.py ............................................x.... [ 89%]
+.....F                                                                   [100%]
+
+=================================== FAILURES ===================================
+__________ test_extra_total_score_rejects_lab_above_specified_maximum __________
+
+    def test_extra_total_score_rejects_lab_above_specified_maximum():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:156: Failed
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-after.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_extra_total_score_rejects_lab_above_specified_maximum
+=================== 1 failed, 53 passed, 1 xfailed in 0.14s ====================
