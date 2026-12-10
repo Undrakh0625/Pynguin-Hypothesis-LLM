@@ -76,3 +76,36 @@ def test_28():
 Олоогүй. 29 тестээс `total_score`-ийн буцаах утгыг шалгадаг ганц тест нь `test_17`, тэр нь бүх оролт мужид байгаа энгийн тохиолдол (нийлбэр 1). Бусад `total_score` тестүүд бүгд `ValueError` хүлээдэг бөгөөд аль нэг талбар нь хэт том, сөрөг эсвэл буруу төрлийн байна. Тэгэхээр алдааг барьсан тест ч, алдаатай утгыг зөв гэж хадгалсан тест ч байхгүй. Pynguin-д oracle байхгүй, одоогийн гаралтыг л тэмдэглэдэг тул «энэ буруу байна» гэж хэлж чадахгүй.
 
 Сонирхолтой нь хамралт 100% гарсан ч алдаа олдоогүй. Бүх мөр, бүх салаа ажилласан гэдэг нь кодыг зөв ажилласан гэсэн үг биш, зүгээр л ажиллуулсан гэсэн үг юм байна.
+
+## Хэсэг B: Hypothesis
+
+`tests_hypothesis/test_properties.py`-д 17 шинж чанар бичсэн. Таван өөр төрөл ашигласан:
+
+| Төрөл | Шинж чанарууд |
+|---|---|
+| Гаралтын олонлог | `test_letter_grade_in_valid_set`, `test_scholarship_in_valid_set` |
+| Муж / инвариант | `test_gpa_between_0_and_4`, `test_total_score_between_0_and_100` |
+| Монотон | `test_letter_grade_monotonic`, `test_scholarship_monotonic_in_gpa` |
+| Метаморф | `test_gpa_unchanged_when_list_doubled`, `test_total_score_exam_increase_adds_delta` |
+| Алдааны гэрээ | `test_letter_grade_rejects_out_of_range`, `test_gpa_empty_raises`, `test_scholarship_rejects_bad_gpa`, `test_scholarship_rejects_negative_credits`, `test_total_score_rejects_bad_att/lab/quiz1/quiz2/exam` |
+
+`total_score`-ийн алдааны гэрээг талбар бүрд тусад нь шалгасан. `outside(lo, hi)` гэдэг strategy бичээд тухайн талбарт мужаас доош эсвэл дээш утга үүсгэдэг, харин бусад дөрвөн талбарыг мужид нь үүсгэдэг. Хэрэв таван талбарыг бүгдийг нэг дор өргөн мужаас үүсгэвэл ихэнх тохиолдолд өөр талбар эхэлж `ValueError` өгөөд алдаа нуугдчихна.
+
+### Олдсон сөрөг жишээ
+
+`pytest tests_hypothesis` → `1 failed, 16 passed` (`results/hypothesis-bug.txt`):
+
+```text
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_bad_lab(
+E           att=0.0,  # or any other generated value
+E           lab=41.0,
+E           q1=0.0,  # or any other generated value
+E           q2=0.0,  # or any other generated value
+E           exam=0.0,  # or any other generated value
+E       )
+```
+
+Hypothesis хамгийн жижиг жишээ рүү хумиж `lab=41.0`, бусдыг нь 0 болгосон. Спецификацид «лаб 0-40, гадуур бол ValueError» гэж байгаа ч `total_score(0, 41, 0, 0, 0)` алдаа өгөхгүй 41 буцааж байна. Кодыг харахад лабын шалгалт `lab > 50` гэж бичигдсэн, тэгэхээр 40 < lab ≤ 50 утгууд нэвтэрч гардаг. Энэ нь «буцаах утга үргэлж 0-100» гэсэн шаардлагыг ч зөрчдөг: `total_score(10, 50, 10, 10, 30)` нь 110 болно.
+
+`test_total_score_between_0_and_100` ногоон гарсан нь үүнийг барьж чадаагүй, учир нь би тэнд оролтыг зөвхөн спекийн мужид үүсгэсэн. Шинж ногоон байх нь алдаагүй гэсэн үг биш, оролтоо хаанаас авч байгаагаас их зүйл шалтгаална.
